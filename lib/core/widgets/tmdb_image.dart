@@ -35,8 +35,8 @@ class TmdbImage extends StatelessWidget {
       width: width,
       height: height,
       fadeInDuration: const Duration(milliseconds: 200),
-      placeholder: (_, __) => _placeholder(),
-      errorWidget: (_, __, ___) => _placeholder(),
+      placeholder: (_, _) => _placeholder(),
+      errorWidget: (_, _, _) => _placeholder(),
     );
   }
 

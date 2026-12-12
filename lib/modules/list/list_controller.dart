@@ -11,8 +11,7 @@ import '../../data/repositories/media_repository.dart';
 /// Repository'de liste disk cache'i yoktur; sayfalar controller belleğinde
 /// tutulur, ilk açılışta ağ gerekir.
 class ListController extends GetxController {
-  ListController(this._repo, {required this.slug, required String initialTitle})
-      : _initialTitle = initialTitle;
+  ListController(this._repo, {required this.slug, required this._initialTitle});
 
   final MediaRepository _repo;
 

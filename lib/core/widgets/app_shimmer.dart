@@ -73,8 +73,8 @@ class PosterRowShimmer extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
           itemCount: 6,
-          separatorBuilder: (_, __) => const SizedBox(width: 12),
-          itemBuilder: (_, __) => PosterCardShimmer(width: cardWidth),
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (_, _) => PosterCardShimmer(width: cardWidth),
         ),
       ),
     );
@@ -98,8 +98,8 @@ class BackdropRowShimmer extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
           itemCount: 3,
-          separatorBuilder: (_, __) => const SizedBox(width: 12),
-          itemBuilder: (_, __) => Column(
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (_, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ShimmerBox(width: cardWidth, height: cardWidth * 9 / 16, radius: 12),
@@ -137,7 +137,7 @@ class PosterGridShimmer extends StatelessWidget {
             childAspectRatio: cardWidth / (cardWidth * 1.5 + 34),
           ),
           itemCount: itemCount,
-          itemBuilder: (_, __) => Center(child: PosterCardShimmer(width: cardWidth)),
+          itemBuilder: (_, _) => Center(child: PosterCardShimmer(width: cardWidth)),
         );
       },
     );

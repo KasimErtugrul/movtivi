@@ -140,8 +140,9 @@ class DetailController extends GetxController {
   /// İzledim / Gizle işaretleri içeriği ana sayfa bölümlerinden çıkarır;
   /// geri alınıca feed sessizce yenilenir.
   void _syncFeedRemoval(UserMediaStatus status, bool enabled) {
-    if (status != UserMediaStatus.watched && status != UserMediaStatus.hidden)
+    if (status != UserMediaStatus.watched && status != UserMediaStatus.hidden) {
       return;
+    }
     if (!Get.isRegistered<HomeController>()) return;
     final home = Get.find<HomeController>();
     if (enabled) {

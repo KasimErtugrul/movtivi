@@ -1,9 +1,11 @@
-// lib/modules/main_shell/main_shell_view.dart
+// lib/modules/main_shell/main_shell_view.dart  (5. aşamada güncellendi)
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/widgets/status_views.dart';
 import '../home/home_view.dart';
+import '../library/library_view.dart';
+import '../search/search_view.dart';
+import '../settings/settings_view.dart';
 import 'main_shell_controller.dart';
 
 class MainShellView extends StatelessWidget {
@@ -20,21 +22,9 @@ class MainShellView extends StatelessWidget {
           index: _controller.index.value,
           children: [
             HomeView(),
-            const _PendingTab(
-              icon: Icons.search_rounded,
-              title: 'Ara',
-              message: 'Arama bölümü hazırlanıyor.',
-            ),
-            const _PendingTab(
-              icon: Icons.video_library_rounded,
-              title: 'Kitaplığım',
-              message: 'Kitaplığınız hazırlanıyor.',
-            ),
-            const _PendingTab(
-              icon: Icons.settings_rounded,
-              title: 'Ayarlar',
-              message: 'Ayarlar hazırlanıyor.',
-            ),
+            SearchView(),
+            LibraryView(),
+            SettingsView(),
           ],
         ),
       ),
@@ -66,28 +56,6 @@ class MainShellView extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// Geçici sekme içeriği: 5. aşamada Ara / Kitaplığım / Ayarlar modülleri ile
-/// değiştirilecek (MainShellBinding de o aşamada güncellenecek).
-class _PendingTab extends StatelessWidget {
-  const _PendingTab({
-    required this.icon,
-    required this.title,
-    required this.message,
-  });
-
-  final IconData icon;
-  final String title;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: AppEmptyView(icon: icon, title: message),
     );
   }
 }

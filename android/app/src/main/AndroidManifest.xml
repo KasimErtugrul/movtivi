@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Supabase, TMDB görselleri ve url_launcher için gerekli.
+         Flutter şablonu bu izni yalnızca debug/profile manifest'lerine koyar;
+         release derlemesinde ağ erişimi için MAIN manifest'te olmalıdır. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="movtivi"
+        android:label="MovTivi"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
